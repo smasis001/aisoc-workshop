@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aisoc-workshop"
+version = "0.1.0"
+description = "Workshop environment for interpretability and model inspection."
+readme = "README.md"
+requires-python = ">=3.10,<3.12"  # 3.11 is a good target; some packages may not have wheels for 3.12 yet
+license = { text = "MIT" }
+authors = [
+  { name = "Serg Masís" }
+]
+
+# Mirrors your requirements.txt (pins preserved) + VCS dependency
+dependencies = [
+  "numpy==2.0.2",
+  "pandas==2.2.2",
+  "tqdm==4.67.1",
+  "scikit-learn==1.6.1",
+  "matplotlib==3.10.0",
+  "seaborn==0.13.2",
+  "shap==0.48.0",
+  "rulefit @ git+https://github.com/christophM/rulefit.git",
+  "folktables==0.0.12",
+  "catboost==1.2.8",
+  "imodels==2.0.3",
+  "interpret==0.7.2",
+  "PyALE==1.2.0",
+  "lime==0.2.0.1",
+  "PDPbox==0.3.0",
+  "notebook==7.2.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/smasis001/aisoc-workshop"
+
+# --- Optional tool sections ---
+
+# uv respects PEP 621; you typically don't need extra config.
+[tool.uv]
+# set to true if you want uv to create a venv automatically in .venv
+# index-strategy = "unsafe-best-match"
+
+# Poetry primarily uses [tool.poetry], but can read PEP 621 in newer versions.
+# Including [tool.poetry] keeps Poetry 1.5–1.7 users happy.
+[tool.poetry]
+name = "aisoc-workshop"
+version = "0.1.0"
+description = "Workshop environment for interpretability and model inspection."
+authors = ["Serg Masís"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "aisoc_workshop", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.12"
+numpy = "2.0.2"
+pandas = "2.2.2"
+tqdm = "4.67.1"
+scikit-learn = "1.6.1"
+matplotlib = "3.10.0"
+seaborn = "0.13.2"
+shap = "0.48.0"
+folktables = "0.0.12"
+catboost = "1.2.8"
+imodels = "2.0.3"
+interpret = "0.7.2"
+PyALE = "1.2.0"
+lime = "0.2.0.1"
+PDPbox = "0.3.0"
+rulefit = { git = "https://github.com/christophM/rulefit.git" }
+notebook = "7.2.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
